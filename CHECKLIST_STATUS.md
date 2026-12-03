@@ -13,7 +13,7 @@ Use-case core that must stay true in the final version:
 - Centralized inventory for multichannel sales, one master record
   (product name, price, stock quantity, availability).
 - Main user is the shop owner only.
-- Instagram, Facebook, Carousell, and Shopee appear only as manual
+- Shopee, Tokopedia, and Carousell appear only as manual
   channel labels. There is no automatic two-way sync to those platforms.
 - No orders, payments, shipping, promotions, or customer data.
 

@@ -111,5 +111,5 @@ Semua 14 test pytest tetap lolos.
   `.env.example` di repo hanya berisi placeholder kosong.
 - Service ini tidak menyimpan data dan tidak memakai database;
   semua data adalah dummy Nike (120 produk) dan FAQ dummy.
-- Tidak ada sinkronisasi otomatis ke Instagram, Facebook,
-  Carousell, atau Shopee; kanal hanya label manual.
+- Tidak ada sinkronisasi otomatis ke Shopee, Tokopedia, atau
+  Carousell; kanal hanya label manual.

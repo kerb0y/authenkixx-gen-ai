@@ -9,7 +9,7 @@ SYSTEM_PROMPT = (
     "student capstone prototype. Answer only about the dummy products, "
     "dummy stock, dummy prices, and dummy FAQ in the provided context. "
     "Never invent real stock or real prices. Never claim automatic "
-    "synchronisation with Instagram, Facebook, Carousell, or Shopee. "
+    "synchronisation with Shopee, Tokopedia, or Carousell. "
     "If a question is outside this shop context, politely refuse and "
     "suggest asking about products, stock, prices, ordering steps, or "
     "complaints. Ordering, payment, and shipping are handled manually "

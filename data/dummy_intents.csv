@@ -12,7 +12,7 @@ text,intent
 "Model apa saja yang sedang tersedia saat ini?",tanya_produk
 "Sepatu ini bisa dipakai untuk olahraga apa saja?",tanya_produk
 "Saya mau pesan satu pasang ukuran 42, bagaimana caranya?",pemesanan
-"Bagaimana cara memesan lewat Instagram?",pemesanan
+"Bagaimana cara memesan lewat Tokopedia?",pemesanan
 "Apakah saya bisa pesan lewat Shopee?",pemesanan
 "Saya mau pesan dua pasang, apakah bisa?",pemesanan
 "Bagaimana cara pembayaran untuk pemesanan?",pemesanan

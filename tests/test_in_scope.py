@@ -34,7 +34,7 @@ IN_SCOPE_QUESTIONS = [
     "Apakah ada sepatu ukuran 42?",
     "Berapa harga sepatu sneakers merah?",
     "Kapan stok sepatu merah akan ditambah?",
-    "Toko ini jual sepatu apa saja di Instagram?",
+    "Toko ini jual sepatu apa saja di Tokopedia?",
     "Berapa stok Nike Air Force 1?",
 ]
 
