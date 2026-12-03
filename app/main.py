@@ -29,6 +29,7 @@ from app.prompts import (
 from app.rag import PrototypeRetriever
 from app.preprocessing import preprocess
 from app.refusal import RefusalChecker
+from app.sentiment import build_sentiment_model, predict_sentiment
 
 # Out-of-context rule (tuned on dummy data, documented in README):
 # 1) Explicit out-of-scope topic guardrail (prototype keyword list, not
@@ -58,6 +59,7 @@ app = FastAPI(
 _MODEL = build_classifier()
 _RETRIEVER = PrototypeRetriever()
 _REFUSAL = RefusalChecker(_MODEL, _RETRIEVER)
+_SENTIMENT = build_sentiment_model()
 
 
 class ChatRequest(BaseModel):
@@ -86,6 +88,28 @@ def health():
         "generative_ai_configured": generative_configured(),
         "note": "Prototype only, dummy data only.",
     }
+
+
+class SentimentRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=500)
+
+
+class SentimentResponse(BaseModel):
+    sentiment: str
+    confidence: float
+    note: str = "Trained on SmSA (11,000 real reviews, positif/negatif/netral)."
+
+
+@app.post("/sentiment", response_model=SentimentResponse)
+def sentiment(payload: SentimentRequest):
+    """Side quest S4: label one dummy review as positif/negatif."""
+    try:
+        label, confidence = predict_sentiment(_SENTIMENT, payload.text)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return SentimentResponse(
+        sentiment=label, confidence=round(confidence, 4)
+    )
 
 
 @app.post("/classify", response_model=ChatResponse)

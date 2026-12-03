@@ -1,6 +1,6 @@
 # Prototype Gen AI (Capstone Authenkixx)
 
-Ini masih prototype, ya. Dibuat oleh Ade Bintang. Semua datanya
+Ini masih prototype, ya. Dibuat oleh kerb0y. Semua datanya
 dummy. Nggak ada data asli UMKM, nggak ada data customer, nggak ada
 password, dan nggak ada sinkronisasi otomatis ke platform lain.
 
@@ -19,7 +19,13 @@ password, dan nggak ada sinkronisasi otomatis ke platform lain.
   `domain_coverage`, atau `low_evidence_fallback` kalau ditolak),
   jadi pas demo kelihatan lapis mana yang bekerja.
 - RAG TF-IDF NGGAK diganti jadi vector store di Fase 1, keputusan
-  itu (TF-IDF vs ChromaDB/FAISS) masih terbuka buat Ade dan tim.
+  itu (TF-IDF vs ChromaDB/FAISS) masih terbuka buat pemilik dan tim.
+- Jalur panggilan generatif sudah dibuktikan bekerja end-to-end
+  dengan server fake OpenAI-compatible lokal
+  (`tests/test_generative_mock.py`, 8 test, tanpa key asli dan tanpa
+  memanggil api.openai.com). Panggilan ke provider asli belum pernah
+  diverifikasi karena belum ada key. Tanpa key, service tetap jalan
+  dalam mode RAG-only yang jujur (lihat "Fitur AI generatif").
 - Fase 1 ini sudah di-push ke GitHub.
 
 ## Masalah apa yang diselesaikan model ini
@@ -36,9 +42,14 @@ pembayaran, pengiriman, atau retur.
 ## Cara jalanin
 
 ```bash
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn app.main:app --reload --port 8000
 ```
+
+Tanpa virtual environment pun bisa (`pip install -r requirements.txt`
+lalu `uvicorn app.main:app --reload --port 8000`), tapi venv
+disarankan supaya dependensi nggak bercampur dengan Python sistem.
 
 Dokumentasi API interaktif (Swagger/OpenAPI):
 http://127.0.0.1:8000/docs
@@ -116,6 +127,43 @@ tuned (C=10.0). Versi final wajib latih ulang dan bandingkan ulang
 di data yang lebih besar dan sudah diputuskan pemiliknya, terus
 tabel ini diperbarui.
 
+## Klasifikasi sentimen ulasan (side quest S4, data asli SmSA)
+
+Model tambahan yang melengkapi solusi: klasifikasi sentimen ulasan
+pelanggan, 3 kelas (positif/negatif/netral). Datanya BUKAN dummy:
+SmSA dari benchmark IndoNLU (Wilie et al., 2020), dikumpulkan
+Prosa.ai (Purwarianti & Crisdayanti, 2019) dari ulasan dan komentar
+berbahasa Indonesia, dilabeli manual oleh manusia. Lisensi repo
+IndoNLU: Apache 2.0. File ada di `data/smsa/` (lihat
+`data/smsa/README.md` untuk sumber, lisensi, dan jumlah baris):
+train 11.000 baris (positif 6.416, negatif 3.436, netral 1.148),
+valid 1.260 baris (positif 735, negatif 394, netral 131).
+
+Modelnya TF-IDF + LogisticRegression, pola yang sama dengan
+classifier intent. Split: pembagian resmi IndoNLU, latih di train,
+uji di valid (file test sengaja tidak dipakai). C dibandingkan di
+valid (0.1/1.0/10.0) dan C=1.0 yang dipakai: accuracy 0.8667,
+macro F1 0.83. Per kelas F1: positif 0.9077, negatif 0.8417,
+netral 0.7407. Semua angka ada di `outputs/sentiment_model.json`,
+dibuat dengan `python scripts/train_sentiment.py`.
+
+Dua hal yang jujur: pertama, dataset ini TIDAK seimbang, kelas
+netral cuma sekitar 10 persen, jadi model memakai
+`class_weight="balanced"` untuk menanganinya (ini side quest S1
+yang sebenarnya). Kedua, teks SmSA adalah ulasan/komentar umum
+(restoran, tempat, layanan), BUKAN ulasan sepatu, jadi model
+belajar sentimen Bahasa Indonesia secara umum, bukan bahasa khusus
+toko sepatu. Contoh yang dites: ulasan sepatu "Sepatunya nyaman
+banget dan bahannya bagus" dijawab positif, "Sepatu rusak setelah
+seminggu, sangat kecewa" dijawab negatif, "Harga sepatu ini tiga
+juta rupiah" dijawab netral. Tapi kalimat netral yang samar seperti
+"Biasa saja, tidak ada yang istimewa" masih salah dijawab negatif,
+jadi jangan klaim model ini paham ulasan sepatu. Versi final wajib
+latih ulang di ulasan sepatu asli yang diputuskan pemiliknya.
+Endpoint: `POST /sentiment` dengan `{"text": "..."}` (membalas
+`sentiment` dan `confidence`; input kosong dibalas 422).
+Test: `tests/test_sentiment.py` (4 test).
+
 ## Fitur AI generatif
 
 Opsional dan default-nya mati. Atur `GENAI_API_KEY` di environment
@@ -127,6 +175,32 @@ timeout, jawabannya fallback ke RAG/template dengan status
 `generative_ai: "failed_fell_back_to_rag"`, bukan malah crash.
 Prompt terstruktur ada di `app/prompts.py` (system prompt, contoh
 few-shot, dan rute intent).
+
+Jujur soal statusnya (per 3 Desember 2026): jalur panggilan
+generatif sudah dibuktikan bekerja end-to-end terhadap server fake
+OpenAI-compatible lokal di `tests/test_generative_mock.py` (8 test:
+header `Authorization: Bearer` terkirim, payload model dan
+messages benar, jawaban fake dipakai dengan status
+`generative_ai: "used"`, HTTP 500 dan connection refused fallback ke
+RAG dengan `failed_fell_back_to_rag`, timeout dan respons malformed
+menjadi `GenerativeServiceError`, dan tanpa key menjadi
+`NotConfiguredError` dengan jawaban RAG yang jujur), DAN sudah
+diverifikasi live ke provider asli, Groq gratis, pada 3 Desember
+2026 (lihat `DEPLOY.md` bagian Groq): `/chat` in-scope membalas
+`generative_ai: "used"` dengan angka contoh dari dokumen RAG, dan
+end-to-end lewat backend Full-Stack juga `"used"`. Model yang
+dipakai `openai/gpt-oss-120b`; model Llama lama sudah tidak tersedia
+di Groq. Tanpa key, service tetap jalan dalam mode RAG-only dan
+menolak berbohong: jawaban selalu berasal dari dokumen dummy dan
+dilabeli contoh, tidak pernah dikarang seolah-olah dari model
+generatif. Satu perbaikan kode yang dibutuhkan Groq: `User-Agent`
+kustom di `app/generative.py`, karena Cloudflare Groq memblokir
+User-Agent default `Python-urllib` (error 1010).
+
+Deploy ke Railway: lihat `DEPLOY.md`. File `Dockerfile`,
+`railway.json`, dan `DEPLOY.md` sudah disiapkan (service belum
+di-deploy). Key diisi pemilik sendiri di dashboard Railway, tidak
+pernah ditulis di repo.
 
 ## RAG (retrieval prototype, bukan integrasi vector beneran)
 
@@ -234,10 +308,24 @@ kuat ini nggak asal menolak semuanya.
 ## Test
 
 ```bash
-python tests/test_out_of_context.py   # 24/24 ditolak (Fase 1, terverifikasi)
-python tests/test_in_scope.py         # 13/13 nggak ditolak (Fase 1, terverifikasi)
-python -c "from tests.test_api import *; ..."  # lihat test_api.py (4 smoke test, terverifikasi)
+.venv/bin/python -m pytest tests/ -v   # 18 test, semua harus lolos
 ```
+
+Per file (terverifikasi 2 Desember 2026, Python 3.12.3):
+
+- `tests/test_api.py`: 4 smoke test (`/health`, `/chat` in-scope,
+  input kosong -> 422, generatif mati tanpa key).
+- `tests/test_generative_mock.py`: 8 test jalur generatif melawan
+  server fake OpenAI-compatible lokal (tanpa key asli, tanpa
+  memanggil api.openai.com). Lihat header file itu buat rinciannya.
+- `tests/test_sentiment.py`: 4 test endpoint sentimen (`/sentiment`
+  positif, negatif, netral, dan input kosong -> 422).
+- `tests/test_in_scope.py`: 1 test pytest yang mencakup 13/13
+  pertanyaan dalam konteks yang nggak ditolak (atau jalankan
+  langsung: `python tests/test_in_scope.py`).
+- `tests/test_out_of_context.py`: 1 test pytest yang mencakup 24/24
+  pertanyaan di luar konteks yang ditolak (atau jalankan langsung:
+  `python tests/test_out_of_context.py`).
 
 Catatan: `tests/test_api.py` pakai FastAPI TestClient, yang butuh
 package `httpx` yang sudah ada di requirements.txt.

@@ -1,0 +1,59 @@
+{
+  "data_label": "real (SmSA, IndoNLU)",
+  "source": "SmSA, IndoNLU benchmark (Wilie et al., 2020); data collected by Prosa.ai (Purwarianti & Crisdayanti, 2019); Apache License 2.0; see data/smsa/README.md",
+  "task": "sentiment classification of Indonesian reviews (positif/negatif/netral)",
+  "dataset": "train 11,000 rows (positif 6,416 / negatif 3,436 / netral 1,148); valid 1,260 rows (positif 735 / negatif 394 / netral 131)",
+  "split": "official IndoNLU split: train on train_preprocess.tsv, evaluate on valid_preprocess.tsv (test file not used)",
+  "class_balance": "NOT balanced: netral is only about 10% of train; handled with class_weight=balanced",
+  "model": "TF-IDF + LogisticRegression (class_weight=balanced)",
+  "c_comparison_on_valid": {
+    "0.1": {
+      "accuracy": 0.8325,
+      "macro_f1": 0.7835
+    },
+    "1.0": {
+      "accuracy": 0.8667,
+      "macro_f1": 0.83
+    },
+    "10.0": {
+      "accuracy": 0.8603,
+      "macro_f1": 0.8291
+    }
+  },
+  "best_c": 1.0,
+  "accuracy": 0.8667,
+  "macro_f1": 0.83,
+  "per_class_f1": {
+    "positif": 0.9077,
+    "negatif": 0.8417,
+    "netral": 0.7407
+  },
+  "examples": [
+    {
+      "text": "Sepatunya nyaman banget dan bahannya bagus",
+      "sentiment": "positif",
+      "confidence": 0.9072
+    },
+    {
+      "text": "Sepatu rusak setelah seminggu, sangat kecewa",
+      "sentiment": "negatif",
+      "confidence": 0.7338
+    },
+    {
+      "text": "Ringan dan adem, cocok buat olahraga",
+      "sentiment": "positif",
+      "confidence": 0.5362
+    },
+    {
+      "text": "Sol keras dan licin, kaki jadi pegal",
+      "sentiment": "negatif",
+      "confidence": 0.4981
+    },
+    {
+      "text": "Harga sepatu ini tiga juta rupiah",
+      "sentiment": "netral",
+      "confidence": 0.7731
+    }
+  ],
+  "limitation": "Real human-labelled data, but general-domain reviews and comments (restaurants, places, services, other topics), NOT shoe reviews. The model learns general Indonesian sentiment, not shop-specific language. Retrain on owner-decided real shoe reviews before treating it as a shop model."
+}

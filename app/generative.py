@@ -44,17 +44,28 @@ def call_generative(prompt: str) -> str:
             "temperature": 0.2,
         }
     ).encode("utf-8")
+    # NOTE (2026-12-03, verified live against Groq): Groq sits behind
+    # Cloudflare, which blocks the default "Python-urllib/3.x"
+    # User-Agent with error 1010. A plain custom User-Agent is enough
+    # to get through; no other code change is needed for Groq because
+    # its /openai/v1/chat/completions endpoint is OpenAI-compatible.
     request = urllib.request.Request(
         base_url,
         data=payload,
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key}",
+            "User-Agent": "Authenkixx-GenAI-Prototype/0.1",
         },
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
+        # 45s, not 20s: the first call to Groq from a cold server
+        # can take over 20s (DNS/TLS/model warm-up), and a timeout
+        # here would surface as a failed first demo question even
+        # though Groq would have answered. The backend waits 60s
+        # and the frontend 60s, so this 45s stays the inner bound.
+        with urllib.request.urlopen(request, timeout=45) as response:
             body = json.loads(response.read().decode("utf-8"))
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
         raise GenerativeServiceError(
