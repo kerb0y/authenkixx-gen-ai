@@ -73,6 +73,16 @@ disetujui); RAG produksi dengan embedding dan vector store adalah
 kerjaan lanjutan. Dokumen yang diambil selalu dilabeli dummy di
 tiap jawaban.
 
+Pertanyaan daftar stok menipis, misalnya "Produk apa saja yang
+stoknya menipis?", dijawab deterministik dari katalog terstruktur
+`data/dummy_products.csv`, bukan oleh model generatif. Jawabannya
+menyebut jumlah produk dengan stok contoh 5 atau kurang (19 produk
+pada katalog saat ini), lalu nama, kode, stok contoh, dan harga
+contoh tiap produk. Jalur frasa ini sempit: pertanyaan harus meminta
+daftar, memakai frasa stok menipis atau sejenisnya, dan menyebut
+produk, sepatu, katalog, atau stoknya, sehingga topik lain yang
+kebetulan memakai kata menipis tetap ditolak.
+
 ## Fitur AI generatif (terverifikasi live)
 
 Atur `GENAI_API_KEY` di environment (jangan pernah ditulis di kode,
@@ -82,7 +92,15 @@ dengan status `generative_ai: "disabled_no_api_key"`. Kalau
 service gagal atau timeout, jawaban fallback ke RAG/template
 dengan status `generative_ai: "failed_fell_back_to_rag"`, bukan
 crash. Prompt terstruktur ada di `app/prompts.py` (system prompt,
-contoh few-shot, rute intent).
+contoh few-shot, rute intent). Aturan grounding-nya ketat: model
+hanya boleh menyebut nama produk yang tertulis persis sama di
+konteks dokumen contoh, dan harga, stok, kategori, ukuran, warna,
+serta kanal hanya boleh dinyatakan jika eksplisit untuk produk itu
+di konteks. Jika konteks tidak memuat produk yang cocok, model
+diinstruksikan menjawab bahwa data contoh yang relevan tidak
+ditemukan dan tidak menyebut nama produk alternatif. Panggilan
+generatif memakai temperature 0 agar jawaban faktual katalog tidak
+kreatif mengarang nama.
 
 Sudah diverifikasi live ke Groq gratis pada 3 Desember 2026:
 `/chat` in-scope membalas `generative_ai: "used"` dengan angka
@@ -124,7 +142,10 @@ latih ulang di ulasan sepatu asli yang diputuskan pemiliknya.
 Chatbot menolak pertanyaan di luar konteks toko dummy dengan pesan
 yang sopan, memakai empat lapis berurutan di `app/refusal.py`:
 guardrail kata kunci, cek referensi produk, domain-coverage gate
-berbasis data, dan fallback bukti rendah. Hasil test: 24/24
+berbasis data, dan fallback bukti rendah. Pertanyaan daftar stok
+menipis yang sempit jalurnya dijawab dari katalog sebelum cek
+referensi produk, karena pertanyaan katalog generik memang tidak
+menyebut satu nama produk. Hasil test: 24/24
 pertanyaan di luar konteks ditolak, 13/13 pertanyaan dalam konteks
 tidak ditolak (daftar lengkap di `tests/test_out_of_context.py`
 dan `tests/test_in_scope.py`). Threshold-nya nilai prototype yang
@@ -146,7 +167,7 @@ tidak punya riwayat percakapan.
 ## Test
 
 ```bash
-.venv/bin/python -m pytest tests/ -v   # 18 test, semua lolos
+.venv/bin/python -m pytest tests/ -v   # 29 test, semua lolos
 ```
 
 - `tests/test_api.py`: 4 smoke test (`/health`, `/chat` in-scope,
@@ -159,6 +180,10 @@ tidak punya riwayat percakapan.
   ditolak.
 - `tests/test_out_of_context.py`: 24/24 pertanyaan di luar konteks
   ditolak.
+- `tests/test_low_stock_and_grounding.py`: 11 test regresi untuk
+  daftar 19 produk stok menipis, variasi frasa, penolakan di luar
+  konteks, pertanyaan stok/harga lama, dan grounding prompt agar
+  nama produk tidak dikarang.
 
 Lihat `CHECKLIST_STATUS.md` untuk status tiap item checklist tech
 stack dan `API_CONTRACT.md` untuk kontrak API yang disepakati

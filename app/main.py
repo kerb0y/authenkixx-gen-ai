@@ -5,6 +5,7 @@ Docs: http://127.0.0.1:8000/docs (Swagger / OpenAPI, auto-generated)
 All data is dummy. No real UMKM data, no customer data, no passwords.
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -45,6 +46,36 @@ OUT_OF_SCOPE_KEYWORDS = {
 }
 RAG_SIMILARITY_THRESHOLD = 0.10
 CLASSIFIER_CONFIDENCE_THRESHOLD = 0.35
+
+# Deterministic catalogue route for low-stock list questions. The
+# classifier already labels the guide question cek_stok_harga, but the
+# product-reference refusal layer rejects it because a generic word
+# such as "produk" is not a product-name anchor. A narrow phrase route
+# fixes that without weakening refusal for unrelated topics: the
+# question must ask for a list, use a low-stock phrase, and name the
+# shop catalogue subject (produk, sepatu, katalog, or stoknya).
+_LOW_STOCK_PHRASE = re.compile(
+    r"\b(?:menipis|stok(?:nya)? rendah|hampir habis|tinggal sedikit|"
+    r"sisa sedikit|perlu restock|restock)\b"
+)
+_LOW_STOCK_SUBJECT = re.compile(
+    r"\b(?:produk|sepatu|katalog|stoknya)\b|\bstok apa saja\b"
+)
+_LIST_MARKER = re.compile(
+    r"\b(?:apa saja|mana saja|daftar|list|semua|yang)\b"
+)
+
+
+def is_low_stock_list_question(message: str) -> bool:
+    # Match on the raw wording, not preprocessed text: preprocessing
+    # removes list markers such as "apa" and "saja" as stopwords.
+    normalized = re.sub(r"[^a-z0-9\s]", " ", message.lower())
+    normalized = " ".join(normalized.split())
+    return bool(
+        _LOW_STOCK_PHRASE.search(normalized)
+        and _LOW_STOCK_SUBJECT.search(normalized)
+        and _LIST_MARKER.search(normalized)
+    )
 
 app = FastAPI(
     title="Authenkixx Prototype Gen AI Service",
@@ -145,6 +176,24 @@ def _answer(message: str, generative: bool) -> ChatResponse:
     retrieved = _RETRIEVER.retrieve(message, top_k=2)
     best_score = retrieved[0][1] if retrieved else 0.0
     docs = [doc for doc, _ in retrieved if _ >= 0.05]
+
+    # Low-stock list questions are answered deterministically from the
+    # structured catalogue. This runs after the explicit out-of-scope
+    # keyword guardrail and before the product-reference refusal layer,
+    # which would otherwise reject a generic catalogue question for
+    # naming no individual product. The generative model is bypassed so
+    # the count, names, stock, and prices stay exact.
+    if is_low_stock_list_question(message):
+        answer, low_stock_docs = _RETRIEVER.low_stock_answer()
+        return ChatResponse(
+            intent=intent,
+            intent_confidence=round(confidence, 4),
+            route="rag",
+            answer=answer,
+            retrieved_docs=low_stock_docs,
+            rag_best_score=round(best_score, 4),
+            generative_ai="not_used_rag_answer",
+        )
 
     # Phase 1 data-driven layers (see app/refusal.py): product
     # reference, domain coverage, and the v1 low-evidence fallback.

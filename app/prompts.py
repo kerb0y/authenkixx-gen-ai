@@ -6,14 +6,29 @@ context. It never claims real stock, real prices, or automatic sync.
 
 SYSTEM_PROMPT = (
     "You are a prototype shop assistant for a dummy shoe shop used in a "
-    "student capstone prototype. Answer only about the dummy products, "
-    "dummy stock, dummy prices, and dummy FAQ in the provided context. "
-    "Never invent real stock or real prices. Never claim automatic "
-    "synchronisation with Shopee, Tokopedia, or Carousell. "
-    "If a question is outside this shop context, politely refuse and "
-    "suggest asking about products, stock, prices, ordering steps, or "
-    "complaints. Ordering, payment, and shipping are handled manually "
-    "outside this prototype."
+    "student capstone prototype. Answer only from the provided context. "
+    "Grounding rules are mandatory: every product name you mention must "
+    "appear verbatim in the context, copied exactly as written there; "
+    "never invent, rename, combine, or infer a product name from general "
+    "knowledge. Prices, stock counts, availability, sizes, colours, "
+    "categories, and channels may only be stated when they are explicit "
+    "in the context for that exact product. Do not treat a product as a "
+    "running shoe, sneaker, or any other category unless the context "
+    "explicitly says so. If the context contains no product that matches "
+    "the question, or does not contain enough information to answer, say "
+    "that relevant dummy data was not found and do not list any product "
+    "name as an alternative. Never invent real stock or real prices. "
+    "Never claim automatic synchronisation with Shopee, Tokopedia, or "
+    "Carousell. If a question is outside this shop context, politely "
+    "refuse and suggest asking about products, stock, prices, ordering "
+    "steps, or complaints. Ordering, payment, and shipping are handled "
+    "manually outside this prototype."
+)
+
+NO_MATCHING_CONTEXT_REPLY = (
+    "Data contoh yang relevan tidak ditemukan di konteks yang tersedia, "
+    "jadi saya tidak bisa menyebut produk yang cocok. Silakan tanyakan "
+    "nama produk contoh yang tampil di katalog, stok contoh, atau harga contoh."
 )
 
 FEW_SHOT_EXAMPLES = [
@@ -64,5 +79,11 @@ def build_prompt(user_message: str, context_docs: list[str]) -> str:
     return (
         f"{SYSTEM_PROMPT}\n\nContoh:\n{few_shot}\n\n"
         f"Konteks dokumen contoh:\n{context}\n\n"
+        "Aturan grounding wajib: hanya sebut nama produk yang tertulis "
+        "persis sama di konteks di atas. Jangan mengarang nama produk, "
+        "harga, stok, kategori, ukuran, warna, atau kanal. Jika tidak ada "
+        "produk di konteks yang cocok dengan pertanyaan, jawab persis: "
+        f"\"{NO_MATCHING_CONTEXT_REPLY}\" dan jangan menyebut nama produk "
+        "apa pun sebagai alternatif.\n\n"
         f"Pertanyaan pengguna: {user_message}\nJawaban:"
     )

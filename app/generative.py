@@ -41,7 +41,9 @@ def call_generative(prompt: str) -> str:
         {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.2,
+            # Factual catalogue answers should be as deterministic as the
+            # provider allows; creativity only increases invented names.
+            "temperature": 0,
         }
     ).encode("utf-8")
     # NOTE (2026-12-03, verified live against Groq): Groq sits behind
