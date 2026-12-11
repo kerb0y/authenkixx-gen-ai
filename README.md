@@ -34,8 +34,11 @@ python3 -m venv .venv
 - `data/dummy_faq.csv`: 6 dokumen FAQ dummy.
 - `data/dummy_products.csv`: 120 produk Nike dummy (NK-DUMMY-001
   sampai NK-DUMMY-120, katalog yang sama dengan inventory
-  Full-Stack), dengan harga, stok, ketersediaan, dan kanal contoh
-  (Shopee, Tokopedia, Carousell).
+  Full-Stack), dengan kategori, harga, stok, ketersediaan, dan kanal
+  contoh (Shopee, Tokopedia, Carousell). Kategorinya (Sneakers,
+  Running, Trail Running, Basketball, Training, Sandal dan Clogs)
+  diambil dari katalog dummy tim Data Science berdasarkan kode
+  produk yang sama.
 - Sentimen memakai data ASLI SmSA dari benchmark IndoNLU
   (lihat bagian sentimen di bawah), bukan dummy.
 
@@ -71,7 +74,12 @@ atau Weaviate, dan tidak memakai embedding model. Itu keputusan
 yang disengaja (side quest S5 di-skip, di luar ruang lingkup yang
 disetujui); RAG produksi dengan embedding dan vector store adalah
 kerjaan lanjutan. Dokumen yang diambil selalu dilabeli dummy di
-tiap jawaban.
+tiap jawaban. Dokumen produk juga memuat frasa kategori Bahasa
+Indonesia, misalnya produk Running diindeks sebagai "sepatu lari",
+supaya pertanyaan kategori seperti "Sepatu lari apa saja yang
+tersedia dan berapa harganya?" mengambil produk lari asli dari
+katalog, bukan dokumen FAQ. Intent tanya_produk mengambil lima
+dokumen teratas sebagai konteks, intent lain dua dokumen.
 
 Pertanyaan daftar stok menipis, misalnya "Produk apa saja yang
 stoknya menipis?", dijawab deterministik dari katalog terstruktur
@@ -167,7 +175,7 @@ tidak punya riwayat percakapan.
 ## Test
 
 ```bash
-.venv/bin/python -m pytest tests/ -v   # 29 test, semua lolos
+.venv/bin/python -m pytest tests/ -v   # 34 test, semua lolos
 ```
 
 - `tests/test_api.py`: 4 smoke test (`/health`, `/chat` in-scope,
@@ -184,6 +192,9 @@ tidak punya riwayat percakapan.
   daftar 19 produk stok menipis, variasi frasa, penolakan di luar
   konteks, pertanyaan stok/harga lama, dan grounding prompt agar
   nama produk tidak dikarang.
+- `tests/test_category_retrieval.py`: 5 test regresi retrieval
+  kategori, memastikan pertanyaan sepatu lari, basket, dan sandal
+  mengambil dokumen produk asli dari katalog, bukan FAQ.
 
 Lihat `CHECKLIST_STATUS.md` untuk status tiap item checklist tech
 stack dan `API_CONTRACT.md` untuk kontrak API yang disepakati

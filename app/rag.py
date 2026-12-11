@@ -22,10 +22,30 @@ def load_products():
         return list(csv.DictReader(f))
 
 
+# Indonesian category phrases indexed with each product document. The
+# category itself comes from the Data Science dummy catalogue
+# (category_dummy column, joined by product_code); these phrases only
+# translate it into the words a shopper would type. Without them a
+# question such as "sepatu lari apa saja" matched no product document
+# at all, because product names like Pegasus contain neither "sepatu"
+# nor "lari", and an FAQ about shoe care outranked every product.
+CATEGORY_PHRASES = {
+    "Running": "sepatu lari Running",
+    "Trail Running": "sepatu lari trail Trail Running",
+    "Sneakers": "sepatu sneakers kasual",
+    "Basketball": "sepatu basket Basketball",
+    "Training": "sepatu training latihan gym",
+    "Sandal dan Clogs": "sandal dan clogs slide",
+}
+
+
 def product_document(row):
+    category = row.get("category_dummy", "")
+    phrase = CATEGORY_PHRASES.get(category, category)
     return (
-        f"{row['product_name_dummy']} harga contoh "
-        f"{row['price_dummy_idr']} stok contoh {row['stock_dummy']} "
+        f"{row['product_name_dummy']} kategori contoh {phrase} "
+        f"harga contoh {row['price_dummy_idr']} "
+        f"stok contoh {row['stock_dummy']} "
         f"ketersediaan {row['availability_dummy']} kanal "
         f"{row['channels_dummy']}"
     )

@@ -173,7 +173,13 @@ def _answer(message: str, generative: bool) -> ChatResponse:
         )
 
     intent, confidence = classify(_MODEL, message)
-    retrieved = _RETRIEVER.retrieve(message, top_k=2)
+    # Category/list questions ("sepatu lari apa saja") need several
+    # product documents as context, not just the single best match,
+    # so tanya_produk retrieves a wider set. Product documents carry
+    # Indonesian category phrases (see app/rag.py), which rank them
+    # above FAQ documents for these queries.
+    top_k = 5 if intent == "tanya_produk" else 2
+    retrieved = _RETRIEVER.retrieve(message, top_k=top_k)
     best_score = retrieved[0][1] if retrieved else 0.0
     docs = [doc for doc, _ in retrieved if _ >= 0.05]
 

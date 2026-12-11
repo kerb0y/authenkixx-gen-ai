@@ -1,121 +1,121 @@
-product_code,product_name_dummy,price_dummy_idr,stock_dummy,availability_dummy,channels_dummy
-NK-DUMMY-001,Nike Air Force 1 '07 (Contoh),1401000,25,tersedia,Shopee;Carousell
-NK-DUMMY-002,Nike Air Max 90 (Contoh),1655000,18,tersedia,Shopee;Carousell
-NK-DUMMY-003,Nike Air Max 270 (Contoh),1407000,18,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-004,Nike Dunk Low (Contoh),3030000,8,tersedia,Shopee;Tokopedia
-NK-DUMMY-005,Nike Blazer Mid '77 (Contoh),2769000,35,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-006,Nike Cortez (Contoh),2780000,18,tersedia,Shopee;Carousell
-NK-DUMMY-007,Nike Air Jordan 1 Mid (Contoh),1712000,12,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-008,Nike Air Max 97 (Contoh),1591000,18,tersedia,Carousell;Shopee
-NK-DUMMY-009,Nike Air Max SC (Contoh),2198000,25,tersedia,Shopee;Carousell
-NK-DUMMY-010,Nike P-6000 (Contoh),2163000,50,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-011,Nike Air Max Pulse (Contoh),1870000,8,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-012,Nike Dunk High (Contoh),3386000,12,tersedia,Shopee;Carousell
-NK-DUMMY-013,Nike Air Force 1 '07 (Contoh),1559000,12,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-014,Nike Air Max 90 (Contoh),2391000,25,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-015,Nike Air Max 270 (Contoh),3349000,25,tersedia,Carousell;Tokopedia
-NK-DUMMY-016,Nike Dunk Low (Contoh),1925000,12,tersedia,Carousell;Shopee
-NK-DUMMY-017,Nike Blazer Mid '77 (Contoh),1757000,50,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-018,Nike Cortez (Contoh),3289000,35,tersedia,Shopee;Tokopedia
-NK-DUMMY-019,Nike Air Jordan 1 Mid (Contoh),3032000,50,tersedia,Carousell;Tokopedia
-NK-DUMMY-020,Nike Air Max 97 (Contoh),3093000,35,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-021,Nike Air Max SC (Contoh),2241000,18,tersedia,Shopee;Carousell
-NK-DUMMY-022,Nike P-6000 (Contoh),2652000,2,menipis,Tokopedia;Carousell
-NK-DUMMY-023,Nike Air Max Pulse (Contoh),3235000,8,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-024,Nike Dunk High (Contoh),3033000,12,tersedia,Carousell;Shopee
-NK-DUMMY-025,Nike Air Force 1 '07 (Contoh),1746000,8,tersedia,Carousell;Tokopedia
-NK-DUMMY-026,Nike Air Max 90 (Contoh),3193000,8,tersedia,Tokopedia;Shopee
-NK-DUMMY-027,Nike Air Max 270 (Contoh),1359000,50,tersedia,Shopee;Tokopedia
-NK-DUMMY-028,Nike Dunk Low (Contoh),1539000,4,menipis,Tokopedia;Carousell
-NK-DUMMY-029,Nike Blazer Mid '77 (Contoh),3292000,4,menipis,Shopee;Carousell;Tokopedia
-NK-DUMMY-030,Nike Cortez (Contoh),3251000,12,tersedia,Shopee;Carousell
-NK-DUMMY-031,Nike Air Jordan 1 Mid (Contoh),2262000,12,tersedia,Carousell;Shopee
-NK-DUMMY-032,Nike Air Max 97 (Contoh),3440000,8,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-033,Nike Air Max SC (Contoh),3171000,8,tersedia,Shopee;Tokopedia
-NK-DUMMY-034,Nike P-6000 (Contoh),1599000,18,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-035,Nike Air Max Pulse (Contoh),3093000,35,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-036,Nike Dunk High (Contoh),2382000,3,menipis,Carousell;Shopee
-NK-DUMMY-037,Nike Air Force 1 '07 (Contoh),2703000,5,menipis,Carousell;Tokopedia;Shopee
-NK-DUMMY-038,Nike Air Max 90 (Contoh),2432000,1,menipis,Shopee;Tokopedia;Carousell
-NK-DUMMY-039,Nike Air Max 270 (Contoh),1338000,3,menipis,Carousell;Shopee
-NK-DUMMY-040,Nike Dunk Low (Contoh),3059000,3,menipis,Tokopedia;Shopee;Carousell
-NK-DUMMY-041,Nike Blazer Mid '77 (Contoh),2747000,25,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-042,Nike Cortez (Contoh),2987000,0,habis,Tokopedia;Shopee;Carousell
-NK-DUMMY-043,Nike Air Jordan 1 Mid (Contoh),2865000,35,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-044,Nike Air Max 97 (Contoh),2212000,0,habis,Tokopedia;Carousell
-NK-DUMMY-045,Nike Air Max SC (Contoh),2737000,18,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-046,Nike P-6000 (Contoh),2030000,18,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-047,Nike Air Max Pulse (Contoh),3086000,18,tersedia,Tokopedia;Shopee
-NK-DUMMY-048,Nike Dunk High (Contoh),1305000,18,tersedia,Tokopedia;Carousell
-NK-DUMMY-049,Nike Pegasus 41 (Contoh),2775000,8,tersedia,Carousell;Tokopedia
-NK-DUMMY-050,Nike Pegasus 40 (Contoh),2167000,12,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-051,Nike Vomero 17 (Contoh),2886000,25,tersedia,Carousell;Tokopedia
-NK-DUMMY-052,Nike Invincible 3 (Contoh),2121000,8,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-053,Nike Structure 25 (Contoh),2545000,12,tersedia,Carousell;Shopee
-NK-DUMMY-054,Nike Winflo 11 (Contoh),2185000,2,menipis,Carousell;Tokopedia
-NK-DUMMY-055,Nike React Infinity 4 (Contoh),1549000,1,menipis,Carousell;Shopee;Tokopedia
-NK-DUMMY-056,Nike Zoom Fly 5 (Contoh),1897000,25,tersedia,Tokopedia;Carousell;Shopee
-NK-DUMMY-057,Nike Streakfly (Contoh),1717000,25,tersedia,Shopee;Tokopedia
-NK-DUMMY-058,Nike Alphafly 3 (Contoh),2433000,3,menipis,Carousell;Tokopedia;Shopee
-NK-DUMMY-059,Nike Pegasus 41 (Contoh),2372000,35,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-060,Nike Pegasus 40 (Contoh),2566000,12,tersedia,Tokopedia;Carousell
-NK-DUMMY-061,Nike Vomero 17 (Contoh),2055000,8,tersedia,Shopee;Carousell
-NK-DUMMY-062,Nike Invincible 3 (Contoh),2945000,5,menipis,Tokopedia;Carousell;Shopee
-NK-DUMMY-063,Nike Structure 25 (Contoh),2296000,35,tersedia,Carousell;Tokopedia
-NK-DUMMY-064,Nike Winflo 11 (Contoh),2110000,25,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-065,Nike React Infinity 4 (Contoh),1558000,12,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-066,Nike Zoom Fly 5 (Contoh),1554000,35,tersedia,Shopee;Tokopedia
-NK-DUMMY-067,Nike Streakfly (Contoh),1601000,8,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-068,Nike Alphafly 3 (Contoh),2068000,25,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-069,Nike Pegasus 41 (Contoh),2215000,5,menipis,Carousell;Shopee
-NK-DUMMY-070,Nike Pegasus 40 (Contoh),1540000,18,tersedia,Shopee;Tokopedia
-NK-DUMMY-071,Nike Vomero 17 (Contoh),2451000,25,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-072,Nike Invincible 3 (Contoh),2137000,18,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-073,Nike Structure 25 (Contoh),1707000,25,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-074,Nike Winflo 11 (Contoh),1640000,12,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-075,Nike React Infinity 4 (Contoh),2800000,35,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-076,Nike Zoom Fly 5 (Contoh),2760000,25,tersedia,Tokopedia;Carousell;Shopee
-NK-DUMMY-077,Nike Streakfly (Contoh),2070000,35,tersedia,Tokopedia;Carousell
-NK-DUMMY-078,Nike Alphafly 3 (Contoh),1871000,12,tersedia,Tokopedia;Carousell;Shopee
-NK-DUMMY-079,Nike Pegasus Trail 5 (Contoh),2937000,0,habis,Shopee;Carousell
-NK-DUMMY-080,Nike Terra Kiger 10 (Contoh),2291000,25,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-081,Nike Zegama 2 (Contoh),2426000,18,tersedia,Tokopedia;Carousell;Shopee
-NK-DUMMY-082,Nike Wildhorse 9 (Contoh),3238000,12,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-083,Nike Ultrafly (Contoh),2896000,50,tersedia,Shopee;Carousell
-NK-DUMMY-084,Nike Trail 4 (Contoh),2873000,18,tersedia,Shopee;Tokopedia
-NK-DUMMY-085,Nike Juniper Trail 3 (Contoh),1827000,25,tersedia,Tokopedia;Shopee
-NK-DUMMY-086,Nike Pegasus Trail 5 (Contoh),3105000,35,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-087,Nike Terra Kiger 10 (Contoh),2176000,50,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-088,Nike Zegama 2 (Contoh),3088000,25,tersedia,Shopee;Tokopedia
-NK-DUMMY-089,Nike Wildhorse 9 (Contoh),2941000,25,tersedia,Carousell;Tokopedia
-NK-DUMMY-090,Nike Ultrafly (Contoh),3004000,60,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-091,Nike Trail 4 (Contoh),3151000,2,menipis,Shopee;Carousell
-NK-DUMMY-092,Nike Juniper Trail 3 (Contoh),3210000,18,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-093,Nike Pegasus Trail 5 (Contoh),1944000,25,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-094,Nike Terra Kiger 10 (Contoh),2343000,35,tersedia,Shopee;Carousell
-NK-DUMMY-095,Nike Zegama 2 (Contoh),2390000,12,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-096,Nike Wildhorse 9 (Contoh),2695000,2,menipis,Tokopedia;Carousell
-NK-DUMMY-097,Nike Calm Slide (Contoh),733000,50,tersedia,Carousell;Tokopedia
-NK-DUMMY-098,Nike Offcourt Slide (Contoh),980000,18,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-099,Nike Victori One Slide (Contoh),980000,8,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-100,Nike Calm Mule (Contoh),794000,18,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-101,Nike Calm Sandal (Contoh),617000,60,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-102,Nike Asuna 2 Slide (Contoh),869000,18,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-103,Nike Calm Slide (Contoh),793000,12,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-104,Nike Offcourt Slide (Contoh),513000,18,tersedia,Shopee;Carousell
-NK-DUMMY-105,Nike Victori One Slide (Contoh),1009000,50,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-106,Nike Calm Mule (Contoh),966000,18,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-107,Nike Calm Sandal (Contoh),847000,50,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-108,Nike Asuna 2 Slide (Contoh),651000,12,tersedia,Tokopedia;Carousell;Shopee
-NK-DUMMY-109,Nike G.T. Cut 3 (Contoh),2777000,18,tersedia,Tokopedia;Shopee
-NK-DUMMY-110,Nike Ja 3 (Contoh),3380000,60,tersedia,Tokopedia;Shopee
-NK-DUMMY-111,Nike Sabrina 3 (Contoh),3158000,35,tersedia,Shopee;Tokopedia;Carousell
-NK-DUMMY-112,Nike LeBron 22 (Contoh),2105000,12,tersedia,Tokopedia;Carousell;Shopee
-NK-DUMMY-113,Nike KD 17 (Contoh),3355000,50,tersedia,Carousell;Shopee;Tokopedia
-NK-DUMMY-114,Nike Book 1 (Contoh),2730000,25,tersedia,Shopee;Carousell;Tokopedia
-NK-DUMMY-115,Nike Metcon 9 (Contoh),1393000,8,tersedia,Tokopedia;Carousell
-NK-DUMMY-116,Nike Free Metcon 6 (Contoh),2386000,12,tersedia,Shopee;Carousell
-NK-DUMMY-117,Nike SuperRep Go 3 (Contoh),1792000,12,tersedia,Shopee;Tokopedia
-NK-DUMMY-118,Nike Zoom Metcon (Contoh),1318000,35,tersedia,Tokopedia;Shopee;Carousell
-NK-DUMMY-119,Nike MC Trainer 3 (Contoh),1911000,18,tersedia,Carousell;Tokopedia;Shopee
-NK-DUMMY-120,Nike Flex Experience 12 (Contoh),2288000,3,menipis,Carousell;Tokopedia;Shopee
+product_code,product_name_dummy,category_dummy,price_dummy_idr,stock_dummy,availability_dummy,channels_dummy
+NK-DUMMY-001,Nike Air Force 1 '07 (Contoh),Sneakers,1401000,25,tersedia,Shopee;Carousell
+NK-DUMMY-002,Nike Air Max 90 (Contoh),Sneakers,1655000,18,tersedia,Shopee;Carousell
+NK-DUMMY-003,Nike Air Max 270 (Contoh),Sneakers,1407000,18,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-004,Nike Dunk Low (Contoh),Sneakers,3030000,8,tersedia,Shopee;Tokopedia
+NK-DUMMY-005,Nike Blazer Mid '77 (Contoh),Sneakers,2769000,35,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-006,Nike Cortez (Contoh),Sneakers,2780000,18,tersedia,Shopee;Carousell
+NK-DUMMY-007,Nike Air Jordan 1 Mid (Contoh),Sneakers,1712000,12,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-008,Nike Air Max 97 (Contoh),Sneakers,1591000,18,tersedia,Carousell;Shopee
+NK-DUMMY-009,Nike Air Max SC (Contoh),Sneakers,2198000,25,tersedia,Shopee;Carousell
+NK-DUMMY-010,Nike P-6000 (Contoh),Sneakers,2163000,50,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-011,Nike Air Max Pulse (Contoh),Sneakers,1870000,8,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-012,Nike Dunk High (Contoh),Sneakers,3386000,12,tersedia,Shopee;Carousell
+NK-DUMMY-013,Nike Air Force 1 '07 (Contoh),Sneakers,1559000,12,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-014,Nike Air Max 90 (Contoh),Sneakers,2391000,25,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-015,Nike Air Max 270 (Contoh),Sneakers,3349000,25,tersedia,Carousell;Tokopedia
+NK-DUMMY-016,Nike Dunk Low (Contoh),Sneakers,1925000,12,tersedia,Carousell;Shopee
+NK-DUMMY-017,Nike Blazer Mid '77 (Contoh),Sneakers,1757000,50,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-018,Nike Cortez (Contoh),Sneakers,3289000,35,tersedia,Shopee;Tokopedia
+NK-DUMMY-019,Nike Air Jordan 1 Mid (Contoh),Sneakers,3032000,50,tersedia,Carousell;Tokopedia
+NK-DUMMY-020,Nike Air Max 97 (Contoh),Sneakers,3093000,35,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-021,Nike Air Max SC (Contoh),Sneakers,2241000,18,tersedia,Shopee;Carousell
+NK-DUMMY-022,Nike P-6000 (Contoh),Sneakers,2652000,2,menipis,Tokopedia;Carousell
+NK-DUMMY-023,Nike Air Max Pulse (Contoh),Sneakers,3235000,8,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-024,Nike Dunk High (Contoh),Sneakers,3033000,12,tersedia,Carousell;Shopee
+NK-DUMMY-025,Nike Air Force 1 '07 (Contoh),Sneakers,1746000,8,tersedia,Carousell;Tokopedia
+NK-DUMMY-026,Nike Air Max 90 (Contoh),Sneakers,3193000,8,tersedia,Tokopedia;Shopee
+NK-DUMMY-027,Nike Air Max 270 (Contoh),Sneakers,1359000,50,tersedia,Shopee;Tokopedia
+NK-DUMMY-028,Nike Dunk Low (Contoh),Sneakers,1539000,4,menipis,Tokopedia;Carousell
+NK-DUMMY-029,Nike Blazer Mid '77 (Contoh),Sneakers,3292000,4,menipis,Shopee;Carousell;Tokopedia
+NK-DUMMY-030,Nike Cortez (Contoh),Sneakers,3251000,12,tersedia,Shopee;Carousell
+NK-DUMMY-031,Nike Air Jordan 1 Mid (Contoh),Sneakers,2262000,12,tersedia,Carousell;Shopee
+NK-DUMMY-032,Nike Air Max 97 (Contoh),Sneakers,3440000,8,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-033,Nike Air Max SC (Contoh),Sneakers,3171000,8,tersedia,Shopee;Tokopedia
+NK-DUMMY-034,Nike P-6000 (Contoh),Sneakers,1599000,18,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-035,Nike Air Max Pulse (Contoh),Sneakers,3093000,35,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-036,Nike Dunk High (Contoh),Sneakers,2382000,3,menipis,Carousell;Shopee
+NK-DUMMY-037,Nike Air Force 1 '07 (Contoh),Sneakers,2703000,5,menipis,Carousell;Tokopedia;Shopee
+NK-DUMMY-038,Nike Air Max 90 (Contoh),Sneakers,2432000,1,menipis,Shopee;Tokopedia;Carousell
+NK-DUMMY-039,Nike Air Max 270 (Contoh),Sneakers,1338000,3,menipis,Carousell;Shopee
+NK-DUMMY-040,Nike Dunk Low (Contoh),Sneakers,3059000,3,menipis,Tokopedia;Shopee;Carousell
+NK-DUMMY-041,Nike Blazer Mid '77 (Contoh),Sneakers,2747000,25,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-042,Nike Cortez (Contoh),Sneakers,2987000,0,habis,Tokopedia;Shopee;Carousell
+NK-DUMMY-043,Nike Air Jordan 1 Mid (Contoh),Sneakers,2865000,35,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-044,Nike Air Max 97 (Contoh),Sneakers,2212000,0,habis,Tokopedia;Carousell
+NK-DUMMY-045,Nike Air Max SC (Contoh),Sneakers,2737000,18,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-046,Nike P-6000 (Contoh),Sneakers,2030000,18,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-047,Nike Air Max Pulse (Contoh),Sneakers,3086000,18,tersedia,Tokopedia;Shopee
+NK-DUMMY-048,Nike Dunk High (Contoh),Sneakers,1305000,18,tersedia,Tokopedia;Carousell
+NK-DUMMY-049,Nike Pegasus 41 (Contoh),Running,2775000,8,tersedia,Carousell;Tokopedia
+NK-DUMMY-050,Nike Pegasus 40 (Contoh),Running,2167000,12,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-051,Nike Vomero 17 (Contoh),Running,2886000,25,tersedia,Carousell;Tokopedia
+NK-DUMMY-052,Nike Invincible 3 (Contoh),Running,2121000,8,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-053,Nike Structure 25 (Contoh),Running,2545000,12,tersedia,Carousell;Shopee
+NK-DUMMY-054,Nike Winflo 11 (Contoh),Running,2185000,2,menipis,Carousell;Tokopedia
+NK-DUMMY-055,Nike React Infinity 4 (Contoh),Running,1549000,1,menipis,Carousell;Shopee;Tokopedia
+NK-DUMMY-056,Nike Zoom Fly 5 (Contoh),Running,1897000,25,tersedia,Tokopedia;Carousell;Shopee
+NK-DUMMY-057,Nike Streakfly (Contoh),Running,1717000,25,tersedia,Shopee;Tokopedia
+NK-DUMMY-058,Nike Alphafly 3 (Contoh),Running,2433000,3,menipis,Carousell;Tokopedia;Shopee
+NK-DUMMY-059,Nike Pegasus 41 (Contoh),Running,2372000,35,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-060,Nike Pegasus 40 (Contoh),Running,2566000,12,tersedia,Tokopedia;Carousell
+NK-DUMMY-061,Nike Vomero 17 (Contoh),Running,2055000,8,tersedia,Shopee;Carousell
+NK-DUMMY-062,Nike Invincible 3 (Contoh),Running,2945000,5,menipis,Tokopedia;Carousell;Shopee
+NK-DUMMY-063,Nike Structure 25 (Contoh),Running,2296000,35,tersedia,Carousell;Tokopedia
+NK-DUMMY-064,Nike Winflo 11 (Contoh),Running,2110000,25,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-065,Nike React Infinity 4 (Contoh),Running,1558000,12,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-066,Nike Zoom Fly 5 (Contoh),Running,1554000,35,tersedia,Shopee;Tokopedia
+NK-DUMMY-067,Nike Streakfly (Contoh),Running,1601000,8,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-068,Nike Alphafly 3 (Contoh),Running,2068000,25,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-069,Nike Pegasus 41 (Contoh),Running,2215000,5,menipis,Carousell;Shopee
+NK-DUMMY-070,Nike Pegasus 40 (Contoh),Running,1540000,18,tersedia,Shopee;Tokopedia
+NK-DUMMY-071,Nike Vomero 17 (Contoh),Running,2451000,25,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-072,Nike Invincible 3 (Contoh),Running,2137000,18,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-073,Nike Structure 25 (Contoh),Running,1707000,25,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-074,Nike Winflo 11 (Contoh),Running,1640000,12,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-075,Nike React Infinity 4 (Contoh),Running,2800000,35,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-076,Nike Zoom Fly 5 (Contoh),Running,2760000,25,tersedia,Tokopedia;Carousell;Shopee
+NK-DUMMY-077,Nike Streakfly (Contoh),Running,2070000,35,tersedia,Tokopedia;Carousell
+NK-DUMMY-078,Nike Alphafly 3 (Contoh),Running,1871000,12,tersedia,Tokopedia;Carousell;Shopee
+NK-DUMMY-079,Nike Pegasus Trail 5 (Contoh),Trail Running,2937000,0,habis,Shopee;Carousell
+NK-DUMMY-080,Nike Terra Kiger 10 (Contoh),Trail Running,2291000,25,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-081,Nike Zegama 2 (Contoh),Trail Running,2426000,18,tersedia,Tokopedia;Carousell;Shopee
+NK-DUMMY-082,Nike Wildhorse 9 (Contoh),Trail Running,3238000,12,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-083,Nike Ultrafly (Contoh),Trail Running,2896000,50,tersedia,Shopee;Carousell
+NK-DUMMY-084,Nike Trail 4 (Contoh),Trail Running,2873000,18,tersedia,Shopee;Tokopedia
+NK-DUMMY-085,Nike Juniper Trail 3 (Contoh),Trail Running,1827000,25,tersedia,Tokopedia;Shopee
+NK-DUMMY-086,Nike Pegasus Trail 5 (Contoh),Trail Running,3105000,35,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-087,Nike Terra Kiger 10 (Contoh),Trail Running,2176000,50,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-088,Nike Zegama 2 (Contoh),Trail Running,3088000,25,tersedia,Shopee;Tokopedia
+NK-DUMMY-089,Nike Wildhorse 9 (Contoh),Trail Running,2941000,25,tersedia,Carousell;Tokopedia
+NK-DUMMY-090,Nike Ultrafly (Contoh),Trail Running,3004000,60,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-091,Nike Trail 4 (Contoh),Trail Running,3151000,2,menipis,Shopee;Carousell
+NK-DUMMY-092,Nike Juniper Trail 3 (Contoh),Trail Running,3210000,18,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-093,Nike Pegasus Trail 5 (Contoh),Trail Running,1944000,25,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-094,Nike Terra Kiger 10 (Contoh),Trail Running,2343000,35,tersedia,Shopee;Carousell
+NK-DUMMY-095,Nike Zegama 2 (Contoh),Trail Running,2390000,12,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-096,Nike Wildhorse 9 (Contoh),Trail Running,2695000,2,menipis,Tokopedia;Carousell
+NK-DUMMY-097,Nike Calm Slide (Contoh),Sandal dan Clogs,733000,50,tersedia,Carousell;Tokopedia
+NK-DUMMY-098,Nike Offcourt Slide (Contoh),Sandal dan Clogs,980000,18,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-099,Nike Victori One Slide (Contoh),Sandal dan Clogs,980000,8,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-100,Nike Calm Mule (Contoh),Sandal dan Clogs,794000,18,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-101,Nike Calm Sandal (Contoh),Sandal dan Clogs,617000,60,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-102,Nike Asuna 2 Slide (Contoh),Sandal dan Clogs,869000,18,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-103,Nike Calm Slide (Contoh),Sandal dan Clogs,793000,12,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-104,Nike Offcourt Slide (Contoh),Sandal dan Clogs,513000,18,tersedia,Shopee;Carousell
+NK-DUMMY-105,Nike Victori One Slide (Contoh),Sandal dan Clogs,1009000,50,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-106,Nike Calm Mule (Contoh),Sandal dan Clogs,966000,18,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-107,Nike Calm Sandal (Contoh),Sandal dan Clogs,847000,50,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-108,Nike Asuna 2 Slide (Contoh),Sandal dan Clogs,651000,12,tersedia,Tokopedia;Carousell;Shopee
+NK-DUMMY-109,Nike G.T. Cut 3 (Contoh),Basketball,2777000,18,tersedia,Tokopedia;Shopee
+NK-DUMMY-110,Nike Ja 3 (Contoh),Basketball,3380000,60,tersedia,Tokopedia;Shopee
+NK-DUMMY-111,Nike Sabrina 3 (Contoh),Basketball,3158000,35,tersedia,Shopee;Tokopedia;Carousell
+NK-DUMMY-112,Nike LeBron 22 (Contoh),Basketball,2105000,12,tersedia,Tokopedia;Carousell;Shopee
+NK-DUMMY-113,Nike KD 17 (Contoh),Basketball,3355000,50,tersedia,Carousell;Shopee;Tokopedia
+NK-DUMMY-114,Nike Book 1 (Contoh),Basketball,2730000,25,tersedia,Shopee;Carousell;Tokopedia
+NK-DUMMY-115,Nike Metcon 9 (Contoh),Training,1393000,8,tersedia,Tokopedia;Carousell
+NK-DUMMY-116,Nike Free Metcon 6 (Contoh),Training,2386000,12,tersedia,Shopee;Carousell
+NK-DUMMY-117,Nike SuperRep Go 3 (Contoh),Training,1792000,12,tersedia,Shopee;Tokopedia
+NK-DUMMY-118,Nike Zoom Metcon (Contoh),Training,1318000,35,tersedia,Tokopedia;Shopee;Carousell
+NK-DUMMY-119,Nike MC Trainer 3 (Contoh),Training,1911000,18,tersedia,Carousell;Tokopedia;Shopee
+NK-DUMMY-120,Nike Flex Experience 12 (Contoh),Training,2288000,3,menipis,Carousell;Tokopedia;Shopee
